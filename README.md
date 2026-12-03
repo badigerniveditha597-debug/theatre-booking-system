@@ -1,3 +1,20 @@
+<img width="1907" height="722" alt="Screenshot 2026-11-29 221702" src="https://github.com/user-attachments/assets/c9592f40-1414-448a-bfb0-4d8561c3e8a9" />
+<img width="1665" height="571" alt="Screenshot 2026-11-29 221729" src="https://github.com/user-attachments/assets/53155f65-c87e-4fd5-9168-9c3ea6a30c53" />
+<img width="1867" height="845" alt="Screenshot 2026-11-29 221800" src="https://github.com/user-attachments/assets/a71541d1-c708-436f-b24a-2112bf4874ff" />
+
+<img width="1418" height="890" alt="Screenshot 2026-11-29 221827" src="https://github.com/user-attachments/assets/56c2db60-c15c-446e-beac-a88c1c4f5d73" />
+
+
+<img width="1448" height="880" alt="Screenshot 2026-11-29 222044" src="https://github.com/user-attachments/assets/1ec0ae42-6876-445f-9d70-f3d7adbf9741" />
+
+
+
+
+
+
+
+
+
 # Lumen Box Office - Theatre Ticket Booking Management System
 
 Spring Boot REST API + Bootstrap 5 / Vanilla JavaScript front end (no mock data: everything is stored in MySQL).
