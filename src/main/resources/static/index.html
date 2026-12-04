@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -212,15 +213,31 @@
         <div class="modal-body">
           <div class="alert alert-danger py-2" id="modal-error" role="alert" hidden></div>
 
+          <!-- Customer Name Dropdown -->
           <div class="mb-3">
             <label class="form-label" for="customerName">Customer name</label>
-            <input type="text" class="form-control" id="customerName" maxlength="100" placeholder="Ananya Rao" autocomplete="off">
+            <select class="form-select" id="customerName">
+              <option value="">Select Customer</option>
+              <option value="Niveditha">Niveditha</option>
+              <option value="Ananya">Ananya</option>
+              <option value="Rahul">Rahul</option>
+              <option value="Sneha">Sneha</option>
+              <option value="Pooja">Pooja</option>
+            </select>
             <div class="invalid-feedback" id="err-customerName"></div>
           </div>
 
+          <!-- Movie Name Dropdown -->
           <div class="mb-3">
             <label class="form-label" for="movieName">Movie</label>
-            <input type="text" class="form-control" id="movieName" maxlength="100" placeholder="Kantara Chapter 1" autocomplete="off">
+            <select class="form-select" id="movieName">
+              <option value="">Select Movie</option>
+              <option value="Kantara Chapter 1">Kantara Chapter 1</option>
+              <option value="KGF Chapter 2">KGF Chapter 2</option>
+              <option value="Pushpa 2">Pushpa 2</option>
+              <option value="Salaar">Salaar</option>
+              <option value="Leo">Leo</option>
+            </select>
             <div class="invalid-feedback" id="err-movieName"></div>
           </div>
 
