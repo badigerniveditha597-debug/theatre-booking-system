@@ -5,6 +5,7 @@
   const FROM_FILE = location.protocol === "file:";
   const API = (FROM_FILE ? "http://localhost:8080" : "") + "/api/v1/theatre-bookings";
   const $ = (id) => document.getElementById(id);
+  const NAME_RE = /^[A-Za-z]+( [A-Za-z]+)*$/;   // letters only (single spaces allowed between words)
   const TIME_RE = /^(0?[1-9]|1[0-2]):[0-5]\d\s?(AM|PM)$/i;
   const REPORTS = {
     date:     { path: "/reports/date",     param: "showDate",     label: "Show date" },
@@ -212,12 +213,21 @@
     document.querySelectorAll("#time-chips .chip").forEach((c) => c.classList.toggle("is-on", c.dataset.time === v));
   }
 
+  // selects a value in a dropdown; adds the option first if it is not in the list (needed when editing old bookings)
+  function setSelect(id, value) {
+    const sel = $(id), v = String(value);
+    if (!sel.options) { sel.value = value; return; }   // field is still a plain <input> (old index.html): just set the value
+    let opt = [...sel.options].find((o) => o.value === v || (id === "unitPrice" && Number(o.value) === Number(v)));
+    if (!opt) { opt = new Option(id === "unitPrice" ? "₹" + v : v, v); sel.add(opt); }
+    sel.value = opt.value;
+  }
+
   function openAdd() {
     editingId = null;
     clearErrors();
     $("booking-form").reset();
     $("seatsBooked").value = 2;
-    $("unitPrice").value = unitPrice;
+    setSelect("unitPrice", unitPrice);
     $("showDate").value = todayIso();
     $("modal-title").textContent = "New booking";
     $("save-btn").textContent = "Book tickets";
@@ -230,11 +240,11 @@
     editingId = b.bookingId;
     clearErrors();
     $("customerName").value = b.customerName;
-    $("movieName").value = b.movieName;
+    setSelect("movieName", b.movieName);
     $("showDate").value = b.showDate;
     $("showTime").value = b.showTime;
     $("seatsBooked").value = b.seatsBooked;
-    $("unitPrice").value = b.unitPrice != null ? b.unitPrice : (b.totalAmount / b.seatsBooked);
+    setSelect("unitPrice", b.unitPrice != null ? b.unitPrice : (b.totalAmount / b.seatsBooked));
     $("modal-title").textContent = "Edit booking #" + b.bookingId;
     $("save-btn").textContent = "Save changes";
     updateLiveTotal();
@@ -254,12 +264,12 @@
     const seats = parseInt($("seatsBooked").value, 10);
     const price = parseFloat($("unitPrice").value);
 
-    if (!$("customerName").value.trim()) bad("customerName", "Please enter the customer name.");
-    if (!$("movieName").value.trim()) bad("movieName", "Please enter the movie name.");
+    if (!NAME_RE.test($("customerName").value.trim())) bad("customerName", "Use only letters (A-Z, a-z) for the customer name.");
+    if (!$("movieName").value) bad("movieName", "Please select a movie.");
     if (!$("showDate").value) bad("showDate", "Please choose a show date.");
     if (!TIME_RE.test($("showTime").value.trim())) bad("showTime", "Use the format 07:30 PM.");
     if (!(seats > 0)) bad("seatsBooked", "Seats must be at least 1.");
-    if (!(price > 0)) bad("unitPrice", "Price must be more than 0.");
+    if (!(price > 0)) bad("unitPrice", "Please select the ticket price.");
     return ok;
   }
 
@@ -465,7 +475,23 @@
     $("booking-form").addEventListener("submit", saveBooking);
     $("booking-modal").addEventListener("shown.bs.modal", () => $("customerName").focus());
     $("seatsBooked").addEventListener("input", updateLiveTotal);
-    $("unitPrice").addEventListener("input", updateLiveTotal);
+    $("unitPrice").addEventListener("change", updateLiveTotal);   // dropdown
+
+    // ---- Customer name: only small and capital letters are accepted (blocked while typing AND on paste) ----
+    const nameBox = $("customerName");
+    nameBox.addEventListener("keypress", (e) => {
+      if (e.ctrlKey || e.metaKey || e.key.length !== 1) return;     // ignore Enter, Backspace, shortcuts
+      if (!/[A-Za-z ]/.test(e.key)) e.preventDefault();             // digits / symbols never appear
+    });
+    nameBox.addEventListener("input", () => {                       // also cleans pasted or auto-filled text
+      const pos = nameBox.selectionStart;
+      const clean = nameBox.value.replace(/[^A-Za-z ]/g, "").replace(/ {2,}/g, " ").replace(/^ /, "");
+      if (clean !== nameBox.value) {
+        const at = Math.max(0, pos - (nameBox.value.length - clean.length));
+        nameBox.value = clean;
+        nameBox.setSelectionRange(at, at);
+      }
+    });
     $("seat-minus").addEventListener("click", () => {
       $("seatsBooked").value = Math.max(1, (parseInt($("seatsBooked").value, 10) || 1) - 1);
       $("seatsBooked").classList.remove("is-invalid");
@@ -484,7 +510,7 @@
       $("showTime").classList.remove("is-invalid");
       syncChips();
     });
-    FIELDS.forEach((f) => $(f).addEventListener("input", () => $(f).classList.remove("is-invalid")));
+    FIELDS.forEach((f) => ["input", "change"].forEach((ev) => $(f).addEventListener(ev, () => $(f).classList.remove("is-invalid"))));
 
     // reports + find
     $("rep-date-form").addEventListener("submit", (e) => runReport("date", "rep-date", e));
