@@ -2,6 +2,7 @@ package com.theatre.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -12,6 +13,7 @@ public class TheatreBookingDTO {
 
     @NotBlank(message = "Customer name is required")
     @Size(max = 100, message = "Customer name must be at most 100 characters")
+    @Pattern(regexp = "^\\s*[A-Za-z]+(\\s+[A-Za-z]+)*\\s*$", message = "Customer name can contain only letters (A-Z, a-z)")
     private String customerName;
 
     @NotBlank(message = "Movie name is required")
