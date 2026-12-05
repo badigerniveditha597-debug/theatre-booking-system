@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -213,32 +212,34 @@
         <div class="modal-body">
           <div class="alert alert-danger py-2" id="modal-error" role="alert" hidden></div>
 
-          <!-- Customer Name Dropdown -->
           <div class="mb-3">
             <label class="form-label" for="customerName">Customer name</label>
-            <select class="form-select" id="customerName">
-              <option value="">Select Customer</option>
-              <option value="Niveditha">Niveditha</option>
-              <option value="Ananya">Ananya</option>
-              <option value="Rahul">Rahul</option>
-              <option value="Sneha">Sneha</option>
-              <option value="Pooja">Pooja</option>
-            </select>
+            <input type="text" class="form-control" id="customerName" maxlength="100" placeholder="Ananya Rao" autocomplete="off">
             <div class="invalid-feedback" id="err-customerName"></div>
           </div>
 
-          <!-- Movie Name Dropdown -->
+          <!-- Movie dropdown -->
           <div class="mb-3">
             <label class="form-label" for="movieName">Movie</label>
             <select class="form-select" id="movieName">
-              <option value="">Select Movie</option>
+              <option value="">Select a movie</option>
               <option value="Kantara Chapter 1">Kantara Chapter 1</option>
               <option value="KGF Chapter 2">KGF Chapter 2</option>
               <option value="Pushpa 2">Pushpa 2</option>
               <option value="Salaar">Salaar</option>
               <option value="Leo">Leo</option>
+              <option value="Devara">Devara</option>
+              <option value="Lucky Bhaskar">Lucky Bhaskar</option>
+              <option value="__OTHER__">Other</option>
             </select>
             <div class="invalid-feedback" id="err-movieName"></div>
+          </div>
+
+          <!-- Custom movie input: shown only when Other is selected -->
+          <div class="mb-3" id="other-movie-wrap" hidden>
+            <label class="form-label" for="otherMovieName">Enter movie name</label>
+            <input type="text" class="form-control" id="otherMovieName" maxlength="100" placeholder="Enter your movie name" autocomplete="off">
+            <div class="invalid-feedback" id="err-otherMovieName"></div>
           </div>
 
           <div class="row g-3 mb-2">
