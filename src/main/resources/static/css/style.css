@@ -131,3 +131,7 @@ code { color: var(--accent); background: var(--accent-soft); padding: 1px 7px; b
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* dropdowns (movie, ticket price) look like the other inputs */
+.form-select { border-radius: 10px; border-color: #d9d4df; padding: .6rem 2.25rem .6rem .85rem; }
+.form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 .22rem rgba(109, 27, 58, .13); }
